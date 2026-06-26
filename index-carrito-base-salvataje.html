@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Primer Changuito Base</title>
+    <style>
+        /* 
+           PISTA DE CSS 1: ¡Este diseño es super básico a propósito! 
+           Cambiá los colores de fondo (background), las fuentes (font-family) 
+           y agregale bordes lindos para que el profe vea que trabajaste el estilo.
+        */
+        body { font-family: sans-serif; padding: 20px; background: #fafafa; }
+        .contenedor { display: flex; gap: 40px; }
+        .caja { background: white; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        button { cursor: pointer; background: #007bff; color: white; border: none; padding: 5px 10px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>🛒 Mi Tienda Simple</h1>
+    
+    <div class="contenedor">
+        <!-- PISTA DE HTML: Cambiá estos nombres y precios por los de TU proyecto (ropa, plantas, comida, etc.) -->
+        <div class="caja">
+            <h2>Productos Disponibles</h2>
+            <p>Producto Alfa - $2500 <button onclick="agregar('Producto Alfa', 2500)">Agregar</button></p>
+            <p>Producto Beta - $5000 <button onclick="agregar('Producto Beta', 5000)">Agregar</button></p>
+            <p>Producto Gamma - $4000 <button onclick="agregar('Producto Gamma', 4000)">Agregar</button></p>
+        </div>
+
+        <div class="caja">
+            <h2>Tu Carrito</h2>
+            <ul id="lista-carrito">
+                <li>El carrito está vacío...</li>
+            </ul>
+            <h3>Total: $<span id="total-pantalla">0</span></h3>
+            <button onclick="vaciar()" style="background: #dc3545;">Vaciar Todo</button>
+        </div>
+    </div>
+
+    <script>
+        /* 
+           =====================================================
+           💡 PISTAS PARA GANARTE LA NOTA (DESAFÍOS PARA PRACTICAR):
+           =====================================================
+           1. ¿Querés un punto extra? Intentá agregar un botón que tire un 'alert()' 
+              simulando la compra finalizada cuando el usuario toque "Pagar".
+           2. Si te animás con lo último que dio el profe: intentá pasar una de estas 
+              funciones viejas a una función de flecha (=>).
+        */
+
+        let carrito = [];
+        let total = 0;
+
+        // PASO 1: Esta función recibe los datos cuando tocás el botón "Agregar"
+        function agregar(nombreProducto, precioProducto) {
+            let productoElegido = {
+                nombre: nombreProducto,
+                precio: precioProducto
+            };
+
+            // Metemos el objeto adentro del array
+            carrito.push(productoElegido);
+
+            // Siempre actualizamos la pantalla para ver el cambio
+            actualizarPantalla();
+        }
+
+        // PASO 2: Vacía el changuito por completo
+        function vaciar() {
+            carrito = []; 
+            actualizarPantalla(); 
+        }
+
+        // PASO 3: La función encargada de dibujar el carrito en el HTML
+        function actualizarPantalla() {
+            let listaHTML = document.getElementById("lista-carrito");
+            let totalHTML = document.getElementById("total-pantalla");
+
+            // Limpiamos lo que había antes para que no se duplique la lista
+            listaHTML.innerHTML = "";
+            total = 0;
+
+            if (carrito.length === 0) {
+                listaHTML.innerHTML = "<li>El carrito está vacío...</li>";
+            } else {
+                // Recorremos el carrito con un bucle clásico
+                for (let i = 0; i < carrito.length; i++) {
+                    let prod = carrito[i];
+                    
+                    // PISTA DE JS: Acá es donde se fabrica el renglón. 
+                    // Podés cambiar las etiquetas si querés que se vea distinto.
+                    listaHTML.innerHTML += "<li>" + prod.nombre + " - $" + prod.precio + "</li>";
+                    
+                    // Sumamos el precio al total general
+                    total += prod.precio;
+                }
+            }
+
+            // Mostramos el total final en la pantalla
+            totalHTML.textContent = total;
+        }
+    </script>
+</body>
+</html>
