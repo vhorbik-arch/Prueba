@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pre Entrega 2026 - Curso Talento Tech</title>
+    <link href="css/styles.css" rel="stylesheet" />
+	
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+	
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- ============================================= -->
+    <!-- ESTILOS DEL CARRITO — Salvavidas               -->
+    <!-- ============================================= -->
+    <style>
+      #seccion-carrito {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+        padding: 2rem 1rem;
+        background-color: #f5f0eb;
+      }
+
+      .carrito-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .carrito-container h2 {
+        width: 100%;
+        text-align: center;
+      }
+
+      .carrito-item,
+      #panel-carrito {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        padding: 1.5rem;
+        min-width: 280px;
+        max-width: 400px;
+        flex: 1 1 320px;
+      }
+
+      .lista-productos {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .lista-productos li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid #e2e2e2;
+      }
+
+      .lista-productos li:last-child {
+        border-bottom: none;
+      }
+
+      .lista-productos button,
+      #panel-carrito button {
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        padding: 0.4rem 0.9rem;
+        font-weight: bold;
+        transition: opacity 0.2s ease-in-out;
+      }
+
+      .lista-productos button {
+        background-color: #4a7c59;
+        color: #fff;
+      }
+
+      .lista-productos button:hover {
+        opacity: 0.85;
+      }
+
+      #mensaje {
+        min-height: 1.2rem;
+        font-weight: bold;
+        color: #4a7c59;
+      }
+
+      #lista-carrito {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem 0;
+        min-height: 40px;
+      }
+
+      #lista-carrito li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.4rem 0;
+        border-bottom: 1px dashed #ccc;
+        font-size: 0.95rem;
+      }
+
+      #lista-carrito .quitar {
+        background-color: #b3413e;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 0.2rem 0.6rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+
+      #lista-carrito .vacio {
+        color: #888;
+        font-style: italic;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .calcular,
+      .confirmar {
+        display: block;
+        width: 100%;
+        margin-top: 0.5rem;
+        background-color: #2f6690;
+        color: #fff;
+      }
+
+      .confirmar {
+        background-color: #d9a441;
+      }
+
+      .calcular:disabled,
+      .confirmar:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      .resultado {
+        margin-top: 1rem;
+        padding-top: 0.8rem;
+        border-top: 2px solid #333;
+      }
+
+      .resultado p {
+        margin: 0.3rem 0;
+      }
+
+      .resultado .total {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2f6690;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Acerca de</a></li>
+          <li><a href="#">Productos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <h1 class="emily-candy">Valya PyroArt</h1>
+
+      <h2>
+        Hola People... 
+      </h2>
+      
+      <div class="cuadro">
+          <h2 class="animate__animated animate__bounce">Mis trabajos</h2>
+		  <div class="cubo">
+		<!--<img src="img/navidad1.png" alt="Navidad1" style="width: 25%" />
+		<img src="img/navidad2.png" alt="Navidad2" style="width: 25%" />
+		<img src="img/navidad3.png" alt="Navidad3" style="width: 25%" />
+		<img src="img/navidad-varios.png" alt="Navidad varios" style="width: 25%" /> -->
+		</div>
+          <br />
+          <p class="">Te interesan? Pongamonos en contacto!</p>
+        </div>
+      
+      <br />
+      
+        <h3>Estoy haciendo este sitio para el curso que dicta:</h3>
+
+      <img src="img/fotos_logo.png" alt="Profe Nico de TT" style="width: 25%" />
+
+      <label>Fig.1 - Profe Nico de Talento Tech.</label>
+    </header>
+    <main>
+      <section>
+        <div class="cubo">
+          <form action="192.168.1.1" method="post">
+            <table border="1">
+              <tr>
+                <label id="nombre">Nombre:</label>
+                <input type="text" />
+                <label id="apellido">Apellido:</label>
+                <input type="text" />
+                <label id="edad">Edad:</label>
+                <input type="number" />
+                <label id="email">Email:</label>
+                <input type="email" />
+                <label id="mensaje">Mensaje:</label>
+                <input type="text" />
+              </tr>
+            </table>
+          </form>
+        </div>
+
+        <div class="caja">
+          <h2>Bienvenido</h2>
+          <p class="alineado color-nombre">Contenido principal</p>
+          <br />
+          <p class="decorado color-hexa">Lorem ipsum dolor sit amet.</p>
+          <br />
+          <p class="grande color-nombre">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat,
+            est?
+          </p>
+          <br />
+          <p class="negrita color-hexa">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad enim ex
+            blanditiis voluptatibus fuga autem.
+          </p>
+          <br />
+          <p class="">Bla bla blaaa</p>
+        </div>
+
+
+<!-- =============================================
+  SECCIÓN CARRITO — Salvavidas
+============================================= -->
+
+<section class="sell" id="seccion-carrito">
+  <div class="carrito-container">
+
+    <h2>Carrito de Compras</h2>
+
+    <div class="carrito-item">
+
+      <h3>Productos</h3>
+      <ul class="lista-productos">
+        <li>
+          <strong>Grabado en madera chico — $3500</strong>
+          <button onclick="agregarAlCarrito(1)">Agregar</button>
+        </li>
+        <li>
+          <strong>Grabado en madera grande — $6200</strong>
+          <button onclick="agregarAlCarrito(2)">Agregar</button>
+        </li>
+        <li>
+          <strong>Cuadro temático navideño — $8900</strong>
+          <button onclick="agregarAlCarrito(3)">Agregar</button>
+        </li>
+        <li>
+          <strong>Souvenir personalizado — $2400</strong>
+          <button onclick="agregarAlCarrito(4)">Agregar</button>
+        </li>
+        <li>
+          <strong>Cartel decorativo — $5300</strong>
+          <button onclick="agregarAlCarrito(5)">Agregar</button>
+        </li>
+        <li>
+          <strong>Set de 3 piezas — $12000</strong>
+          <button onclick="agregarAlCarrito(6)">Agregar</button>
+        </li>
+      </ul>
+
+      <!-- Mensaje de confirmación (se llena desde JS) -->
+      <p id="mensaje"></p>
+
+    </div><!-- fin .carrito-item -->
+
+    <!-- Panel Carrito -->
+    <div id="panel-carrito">
+      <h2>🛒 Carrito</h2>
+
+      <!-- Acá se van a mostrar los productos agregados -->
+      <ul id="lista-carrito"></ul>
+
+      <button id="calcular" class="calcular" disabled onclick="calcularTotal()">Calcular</button>
+
+      <div class="resultado" id="resultado">
+        <p id="subtotal"></p>
+        <p id="impuestos"></p>
+        <p class="total" id="total"></p>
+      </div>
+
+      <!-- Botón para confirmar la compra -->
+      <button id="confirmar" class="confirmar" disabled onclick="confirmarCompra()">Confirmar compra</button>
+    </div>
+
+    
+
+  </div>
+</section>
+
+
+
+
+        <iframe
+          title="mapa"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52562.853168645815!2d-58.44815464250487!3d-34.57435417770746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a3355293a63ce7%3A0x309f4bbc33b5cc64!2sTerminal%20de%20Cruceros%20Quinquela%20Mart%C3%ADn!5e0!3m2!1ses!2sar!4v1775001171091!5m2!1ses!2sar"
+          width="600"
+          height="450"
+          style="border: 0; height: 50%"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <p class="">Clases - Martes y Jueves - Cuadro (frame)</p>
+      </section>
+    </main>
+
+    <footer>
+      Seguime y te sigo:
+
+      <p class="negrita">FB (Facebook) | IG (Instagram) | LI (LinkedIn)</p>
+      
+      Copy Left @Valetchka 2026 - Buenos Aires ~ Argentina 
+    </footer>
+
+    <!-- ============================================= -->
+    <!-- JS DEL CARRITO — Salvavidas                     -->
+    <!-- ============================================= -->
+    <script>
+      // Catálogo de productos: id, nombre y precio.
+      // Los ids coinciden con los que se usan en los botones "Agregar" del HTML.
+      const productos = {
+        1: { nombre: "Grabado en madera chico", precio: 3500 },
+        2: { nombre: "Grabado en madera grande", precio: 6200 },
+        3: { nombre: "Cuadro temático navideño", precio: 8900 },
+        4: { nombre: "Souvenir personalizado", precio: 2400 },
+        5: { nombre: "Cartel decorativo", precio: 5300 },
+        6: { nombre: "Set de 3 piezas", precio: 12000 },
+      };
+
+      const IVA = 0.21; // 21% de impuestos, solo a modo de ejemplo
+
+      // El carrito se guarda como un array de objetos { id, nombre, precio, cantidad }
+      let carrito = [];
+
+      // Referencias a los elementos del DOM que vamos a actualizar
+      const listaCarritoEl = document.getElementById("lista-carrito");
+      const mensajeEl = document.getElementById("mensaje");
+      const btnCalcular = document.getElementById("calcular");
+      const btnConfirmar = document.getElementById("confirmar");
+      const subtotalEl = document.getElementById("subtotal");
+      const impuestosEl = document.getElementById("impuestos");
+      const totalEl = document.getElementById("total");
+
+      // Agrega un producto al carrito (o suma 1 a la cantidad si ya estaba)
+      function agregarAlCarrito(id) {
+        const producto = productos[id];
+        if (!producto) return;
+
+        const itemExistente = carrito.find((item) => item.id === id);
+
+        if (itemExistente) {
+          itemExistente.cantidad += 1;
+        } else {
+          carrito.push({
+            id: id,
+            nombre: producto.nombre,
+            precio: producto.precio,
+            cantidad: 1,
+          });
+        }
+
+        mostrarMensaje(`"${producto.nombre}" agregado al carrito ✅`);
+        renderizarCarrito();
+        // Al modificar el carrito, se invalida cualquier cálculo previo
+        resultadoOcultar();
+      }
+
+      // Quita un producto por completo del carrito
+      function quitarDelCarrito(id) {
+        carrito = carrito.filter((item) => item.id !== id);
+        renderizarCarrito();
+        resultadoOcultar();
+        mostrarMensaje("Producto eliminado del carrito ❌");
+      }
+
+      // Dibuja la lista del carrito en pantalla y habilita/deshabilita botones
+      function renderizarCarrito() {
+        listaCarritoEl.innerHTML = "";
+
+        if (carrito.length === 0) {
+          const li = document.createElement("li");
+          li.classList.add("vacio");
+          li.textContent = "El carrito está vacío";
+          listaCarritoEl.appendChild(li);
+
+          btnCalcular.disabled = true;
+          btnConfirmar.disabled = true;
+          return;
+        }
+
+        carrito.forEach((item) => {
+          const li = document.createElement("li");
+
+          const subtotalItem = (item.precio * item.cantidad).toFixed(2);
+
+          li.innerHTML = `
+            <span>${item.nombre} x${item.cantidad} — $${subtotalItem}</span>
+            <button class="quitar" onclick="quitarDelCarrito(${item.id})">Quitar</button>
+          `;
+
+          listaCarritoEl.appendChild(li);
+        });
+
+        btnCalcular.disabled = false;
+        // El botón de confirmar se habilita recién después de calcular el total
+        btnConfirmar.disabled = true;
+      }
+
+      // Calcula subtotal, impuestos y total, y los muestra en pantalla
+      function calcularTotal() {
+        if (carrito.length === 0) return;
+
+        const subtotal = carrito.reduce(
+          (acumulado, item) => acumulado + item.precio * item.cantidad,
+          0
+        );
+        const impuestos = subtotal * IVA;
+        const total = subtotal + impuestos;
+
+        subtotalEl.textContent = `Subtotal: $${subtotal.toFixed(2)}`;
+        impuestosEl.textContent = `IVA (21%): $${impuestos.toFixed(2)}`;
+        totalEl.textContent = `Total: $${total.toFixed(2)}`;
+
+        btnConfirmar.disabled = false;
+        mostrarMensaje("Total calculado. Ya podés confirmar la compra 🧮");
+      }
+
+      // Simula la confirmación de la compra: vacía el carrito y limpia todo
+      function confirmarCompra() {
+        if (carrito.length === 0) return;
+
+        mostrarMensaje("¡Compra confirmada! Gracias por tu pedido 🎉");
+
+        carrito = [];
+        renderizarCarrito();
+        resultadoOcultar();
+        btnConfirmar.disabled = true;
+      }
+
+      // Limpia el panel de subtotal/impuestos/total
+      function resultadoOcultar() {
+        subtotalEl.textContent = "";
+        impuestosEl.textContent = "";
+        totalEl.textContent = "";
+      }
+
+      // Muestra un mensaje temporal en el panel de productos
+      function mostrarMensaje(texto) {
+        mensajeEl.textContent = texto;
+        clearTimeout(mostrarMensaje._timeout);
+        mostrarMensaje._timeout = setTimeout(() => {
+          mensajeEl.textContent = "";
+        }, 3000);
+      }
+
+      // Estado inicial: carrito vacío, botones deshabilitados
+      renderizarCarrito();
+    </script>
+  </body>
+</html>
+
+
+
+
