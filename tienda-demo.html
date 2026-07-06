@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda Demo — Pruebas de Carrito</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Verdana, sans-serif;
+      background-color: #f2ede4;
+      color: #2b2b2b;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff6b6b, #f7b733);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.3rem 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    /* ------------ Grilla de productos ------------ */
+    #productos {
+      flex: 2 1 500px;
+    }
+
+    #productos h2 {
+      margin-top: 0;
+    }
+
+    .grilla-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .producto-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease-in-out;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .producto-emoji {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .producto-nombre {
+      font-weight: bold;
+      min-height: 2.4em;
+    }
+
+    .producto-precio {
+      color: #d9534f;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+
+    .producto-card button {
+      background-color: #ff6b6b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+
+    .producto-card button:hover {
+      opacity: 0.85;
+    }
+
+    /* ------------ Panel del carrito ------------ */
+    #panel-carrito {
+      flex: 1 1 300px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      position: sticky;
+      top: 1rem;
+    }
+
+    #panel-carrito h2 {
+      margin-top: 0;
+    }
+
+    #lista-carrito {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem 0;
+      min-height: 40px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    #lista-carrito li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #ddd;
+      font-size: 0.9rem;
+    }
+
+    #lista-carrito li .info {
+      flex: 1;
+    }
+
+    #lista-carrito .controles-cantidad {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    #lista-carrito .controles-cantidad button {
+      background: #eee;
+      border: none;
+      border-radius: 4px;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #lista-carrito .quitar {
+      background-color: #d9534f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    #lista-carrito .vacio {
+      color: #999;
+      font-style: italic;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .resumen {
+      border-top: 2px solid #333;
+      padding-top: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .resumen p {
+      margin: 0.3rem 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .resumen .total {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d9534f;
+    }
+
+    #panel-carrito .acciones button {
+      width: 100%;
+      margin-top: 0.6rem;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    #vaciar {
+      background-color: #6c757d;
+    }
+
+    #confirmar {
+      background-color: #28a745;
+    }
+
+    #panel-carrito .acciones button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #mensaje {
+      min-height: 1.4rem;
+      text-align: center;
+      font-weight: bold;
+      color: #28a745;
+      margin-top: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #777;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛍️ Tienda Demo</h1>
+    <p>Página de muestra genérica para probar el carrito de compras</p>
+  </header>
+
+  <main>
+    <section id="productos">
+      <h2>Productos al azar</h2>
+      <div class="grilla-productos" id="grilla-productos">
+        <!-- Las tarjetas de producto se generan con JS -->
+      </div>
+    </section>
+
+    <aside id="panel-carrito">
+      <h2>🛒 Carrito</h2>
+
+      <ul id="lista-carrito">
+        <!-- Se llena con JS -->
+      </ul>
+
+      <div class="resumen">
+        <p id="subtotal">Subtotal: $0</p>
+        <p id="impuestos">IVA (21%): $0</p>
+        <p class="total" id="total">Total: $0</p>
+      </div>
+
+      <div class="acciones">
+        <button id="vaciar" onclick="vaciarCarrito()" disabled>Vaciar carrito</button>
+        <button id="confirmar" onclick="confirmarCompra()" disabled>Confirmar compra</button>
+      </div>
+
+      <p id="mensaje"></p>
+    </aside>
+  </main>
+
+  <footer>
+    Demo genérica — hecha para pruebas de botones, agregar/quitar productos.
+  </footer>
+
+  <script>
+    // ==========================================================
+    // CATÁLOGO — productos random, medio locos, para pruebas
+    // ==========================================================
+    const productos = [
+      { id: 1, nombre: "Taza que grita en las mañanas", emoji: "☕", precio: 1500 },
+      { id: 2, nombre: "Calcetines con dibujos de tiburones", emoji: "🦈", precio: 900 },
+      { id: 3, nombre: "Lámpara con forma de flamenco", emoji: "🦩", precio: 4200 },
+      { id: 4, nombre: "Almohada gigante de pizza", emoji: "🍕", precio: 3300 },
+      { id: 5, nombre: "Llavero de patito de goma", emoji: "🦆", precio: 500 },
+      { id: 6, nombre: "Peluche de pulpo gruñón", emoji: "🐙", precio: 2800 },
+      { id: 7, nombre: "Cactus de plástico parlante", emoji: "🌵", precio: 1200 },
+      { id: 8, nombre: "Gorro de unicornio invisible", emoji: "🦄", precio: 2100 },
+      { id: 9, nombre: "Mate con luces LED", emoji: "🧉", precio: 3900 },
+      { id: 10, nombre: "Cohete de juguete a resorte", emoji: "🚀", precio: 1700 },
+    ];
+
+    const IVA = 0.21;
+
+    // El carrito: array de { id, nombre, precio, cantidad }
+    let carrito = [];
+
+    // Referencias al DOM
+    const grillaProductosEl = document.getElementById("grilla-productos");
+    const listaCarritoEl = document.getElementById("lista-carrito");
+    const subtotalEl = document.getElementById("subtotal");
+    const impuestosEl = document.getElementById("impuestos");
+    const totalEl = document.getElementById("total");
+    const btnVaciar = document.getElementById("vaciar");
+    const btnConfirmar = document.getElementById("confirmar");
+    const mensajeEl = document.getElementById("mensaje");
+
+    // ---------- Render inicial de las tarjetas de producto ----------
+    function renderizarProductos() {
+      grillaProductosEl.innerHTML = "";
+
+      productos.forEach((producto) => {
+        const card = document.createElement("div");
+        card.classList.add("producto-card");
+
+        card.innerHTML = `
+          <div>
+            <div class="producto-emoji">${producto.emoji}</div>
+            <div class="producto-nombre">${producto.nombre}</div>
+            <div class="producto-precio">$${producto.precio}</div>
+          </div>
+          <button onclick="agregarAlCarrito(${producto.id})">Agregar</button>
+        `;
+
+        grillaProductosEl.appendChild(card);
+      });
+    }
+
+    // ---------- Agregar producto al carrito ----------
+    function agregarAlCarrito(id) {
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
+
+      const itemExistente = carrito.find((item) => item.id === id);
+
+      if (itemExistente) {
+        itemExistente.cantidad += 1;
+      } else {
+        carrito.push({
+          id: producto.id,
+          nombre: producto.nombre,
+          emoji: producto.emoji,
+          precio: producto.precio,
+          cantidad: 1,
+        });
+      }
+
+      mostrarMensaje(`${producto.emoji} "${producto.nombre}" agregado`);
+      renderizarCarrito();
+      actualizarResumen();
+    }
+
+    // ---------- Cambiar cantidad de un item (+1 / -1) ----------
+    function cambiarCantidad(id, delta) {
+      const item = carrito.find((i) => i.id === id);
+      if (!item) return;
+
+      item.cantidad += delta;
+
+      if (item.cantidad <= 0) {
+        quitarDelCarrito(id);
+        return;
+      }
+
+      renderizarCarrito();
+      actualizarResumen();
+    }
+
+    // ---------- Quitar producto del carrito ----------
+    function quitarDelCarrito(id) {
+      carrito = carrito.filter((item) => item.id !== id);
+      mostrarMensaje("Producto eliminado del carrito");
+      renderizarCarrito();
+      actualizarResumen();
+    }
+
+    // ---------- Vaciar todo el carrito ----------
+    function vaciarCarrito() {
+      carrito = [];
+      mostrarMensaje("Carrito vaciado");
+      renderizarCarrito();
+      actualizarResumen();
+    }
+
+    // ---------- Simular confirmación de compra ----------
+    function confirmarCompra() {
+      if (carrito.length === 0) return;
+
+      mostrarMensaje("¡Compra confirmada! 🎉 Gracias por tu pedido");
+      carrito = [];
+      renderizarCarrito();
+      actualizarResumen();
+    }
+
+    // ---------- Dibujar la lista del carrito ----------
+    function renderizarCarrito() {
+      listaCarritoEl.innerHTML = "";
+
+      if (carrito.length === 0) {
+        const li = document.createElement("li");
+        li.classList.add("vacio");
+        li.textContent = "El carrito está vacío";
+        listaCarritoEl.appendChild(li);
+        return;
+      }
+
+      carrito.forEach((item) => {
+        const li = document.createElement("li");
+        const subtotalItem = (item.precio * item.cantidad).toFixed(2);
+
+        li.innerHTML = `
+          <span class="info">${item.emoji} ${item.nombre} — $${subtotalItem}</span>
+          <span class="controles-cantidad">
+            <button onclick="cambiarCantidad(${item.id}, -1)">-</button>
+            <span>${item.cantidad}</span>
+            <button onclick="cambiarCantidad(${item.id}, 1)">+</button>
+          </span>
+          <button class="quitar" onclick="quitarDelCarrito(${item.id})">Quitar</button>
+        `;
+
+        listaCarritoEl.appendChild(li);
+      });
+    }
+
+    // ---------- Recalcular subtotal / impuestos / total ----------
+    function actualizarResumen() {
+      const subtotal = carrito.reduce(
+        (acumulado, item) => acumulado + item.precio * item.cantidad,
+        0
+      );
+      const impuestos = subtotal * IVA;
+      const total = subtotal + impuestos;
+
+      subtotalEl.textContent = `Subtotal: $${subtotal.toFixed(2)}`;
+      impuestosEl.textContent = `IVA (21%): $${impuestos.toFixed(2)}`;
+      totalEl.textContent = `Total: $${total.toFixed(2)}`;
+
+      const hayItems = carrito.length > 0;
+      btnVaciar.disabled = !hayItems;
+      btnConfirmar.disabled = !hayItems;
+    }
+
+    // ---------- Mensaje temporal ----------
+    function mostrarMensaje(texto) {
+      mensajeEl.textContent = texto;
+      clearTimeout(mostrarMensaje._timeout);
+      mostrarMensaje._timeout = setTimeout(() => {
+        mensajeEl.textContent = "";
+      }, 3000);
+    }
+
+    // ---------- Estado inicial ----------
+    renderizarProductos();
+    renderizarCarrito();
+    actualizarResumen();
+  </script>
+
+</body>
+</html>
